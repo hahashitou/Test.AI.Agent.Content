@@ -1,0 +1,38 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "AI.ContentService"
+version = "0.1.0"
+description = "Python implementation of an AI content service"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "azure-cosmos>=4.9,<5",
+    "azure-identity>=1.19,<2",
+    "azure-storage-blob>=12.24,<13",
+    "beautifulsoup4>=4.12,<5",
+    "fastapi>=0.115,<1",
+    "httpx>=0.28,<1",
+    "pydantic-settings>=2.7,<3",
+    "PyYAML>=6.0,<7",
+    "uvicorn[standard]>=0.34,<1",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.3,<9",
+    "pytest-asyncio>=0.25,<1",
+]
+
+[project.scripts]
+ai-content-service = "ai_content_service.main:run"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/ai_content_service"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+
